@@ -410,7 +410,7 @@ sub _gen_from_blocks {
     }
 
     my ($sql, @bind) = $self->_join_condition($on);
-    push(@j, ' ON ', $sql);
+    push(@j, ' ON ', $sql) if defined($on) && length $sql;
     push @{$self->{from_bind}}, @bind;
 
     push @fchunks, join '', @j;

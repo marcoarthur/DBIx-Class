@@ -97,4 +97,15 @@ is_same_sql(
   'join 5 (SCALAR reference for ON statement) ok'
 );
 
+my @j6 = (
+  { child => 'person' },
+  [ {child2 => 'person', -join_type => 'cross' }],
+);
+$match = 'person child CROSS JOIN person child2';
+is_same_sql(
+  $sa->_recurse_from(@j6),
+  $match,
+  'cross join (without ON part) ok',
+);
+
 done_testing;
